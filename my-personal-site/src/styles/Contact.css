@@ -1,0 +1,180 @@
+.contact-section {
+    padding: 5rem 1.5rem;
+    background: var(--background, #f9fafb);
+  }
+  
+  .contact-container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  
+  .contact-header {
+    max-width: 640px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+  }
+  
+  .contact-header h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--foreground, #111827);
+    margin-bottom: 0.75rem;
+  }
+  
+  .contact-header-underline {
+    width: 80px;
+    height: 2px;
+    margin: 0 auto 1.25rem auto;
+    background: var(--primary, #111827);
+    border-radius: 999px;
+  }
+  
+  .contact-header p {
+    color: var(--muted-foreground, #6b7280);
+    font-size: 0.975rem;
+  }
+  
+  /* Grid layout */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  
+  /* Left side: info cards */
+  .contact-info h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--foreground, #111827);
+    margin-bottom: 1.5rem;
+  }
+  
+  .contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    text-decoration: none;
+    transition:
+      box-shadow 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+  
+  .contact-info-item:hover {
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
+    background-color: var(--accent, #f3f4f6);
+  }
+  
+  .contact-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem;
+    border-radius: 0.75rem;
+    background: var(--primary, #111827);
+    color: var(--primary-foreground, #ffffff);
+  }
+  
+  .contact-info-label {
+    font-size: 0.8rem;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 0.1rem;
+  }
+  
+  .contact-info-value {
+    font-size: 0.95rem;
+    color: var(--foreground, #111827);
+  }
+  
+  /* Right side: form */
+  .contact-form-wrapper h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--foreground, #111827);
+    margin-bottom: 1.5rem;
+  }
+  
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .form-field label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--foreground, #111827);
+    margin-bottom: 0.35rem;
+  }
+  
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    background: var(--input-background, #f3f3f5);
+    font-size: 0.95rem;
+    color: var(--foreground, #111827);
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+    resize: vertical;
+  }
+  
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: var(--muted-foreground, #9ca3af);
+  }
+  
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--ring, #111827);
+    box-shadow: 0 0 0 1px var(--ring, #111827);
+    background: #ffffff;
+  }
+  
+  .contact-submit {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: var(--primary, #111827);
+    color: var(--primary-foreground, #ffffff);
+    transition:
+      background-color 0.15s ease,
+      transform 0.1s ease,
+      box-shadow 0.1s ease;
+  }
+  
+  .contact-submit:hover {
+    background: #020617;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+    transform: translateY(-1px);
+  }
+  

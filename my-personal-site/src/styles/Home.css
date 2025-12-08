@@ -1,0 +1,61 @@
+.main {
+    padding-top: 72px;
+  }
+  
+  .home {
+    min-height: calc(100vh - 72px);
+    padding: 0 10%;
+    display: flex;
+    align-items: center;  
+    justify-content: flex-start;
+    position: relative;
+    background: #ffffff;
+  }
+  
+  .home-content {
+    max-width: 520px;
+  }
+  
+  .home-content h1 {
+    font-size: 2.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  
+  .home-content p {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.6;
+  }
+  
+  .home-arrow {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border: none;
+    background: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+    color: #111;
+    opacity: 0.7;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .home-arrow:hover {
+    opacity: 1;
+    transform: translateX(-50%) translateY(4px);
+  }
+  
+  .section {
+    min-height: 70vh;
+    padding: 4rem 10%;
+  }
+  
+  .section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  

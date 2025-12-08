@@ -1,0 +1,41 @@
+.character {
+    position: fixed;
+    right: 25%;            
+    top: 50%;          
+    transform: translateY(-50%); 
+    pointer-events: none;
+    z-index: 50;
+  }
+  
+  @media (hover: none) and (pointer: coarse) {
+    .character {
+      display: none;
+    }
+  }
+  
+  .orb {
+    width: 24px;
+    aspect-ratio: 1 / 1;       
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(20, 20, 30, 0.4);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 12px rgba(120, 140, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Inner "eye" */
+  .orb .pupil {
+    width: 8px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(230, 230, 255, 0.9);
+    transition: height 0.1s ease;
+  }
+ 
+  .orb.blink .pupil {
+    height: 2px;
+  }
+  
