@@ -17,6 +17,14 @@ const skillCategories = [
   }
 ];
 
+// Map skill names to safe filenames
+const getLogoFilename = (skill: string) => {
+  const fileMap: Record<string, string> = {
+    "C#": "CSharp",
+  };
+  return fileMap[skill] || skill;
+};
+
 export default function About() {
   return (
     <section id="about" className="section about-section">
@@ -43,7 +51,7 @@ export default function About() {
               {category.skills.map((skill) => (
                 <div className="skill-tile" key={skill}>
                   <img
-                    src={`/logos/${skill}.png`}
+                    src={`/logos/${getLogoFilename(skill)}.png`}
                     alt={skill}
                     className="skill-icon-img"
                     onError={(e) => {
