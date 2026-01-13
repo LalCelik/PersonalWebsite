@@ -42,7 +42,17 @@ export default function About() {
             <div className="skills-tiles">
               {category.skills.map((skill) => (
                 <div className="skill-tile" key={skill}>
-                  <div className="skill-icon">{skill[0]}</div>
+                  <img
+                    src={`/logos/${skill}.png`}
+                    alt={skill}
+                    className="skill-icon-img"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                      const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+                      if (fallback) fallback.style.display = 'flex';
+                    }}
+                  />
+                  <div className="skill-icon" style={{ display: 'none' }}>{skill[0]}</div>
                   <span className="skill-name">{skill}</span>
                 </div>
               ))}
