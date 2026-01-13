@@ -1,9 +1,55 @@
-export default function About() {
-    return (
-      <main className="page">
-        <h1>About</h1>
-        <p>Write a more detailed story here — background, experience, goals, etc.</p>
-      </main>
-    );
+const skillCategories = [
+  {
+    title: "Languages",
+    skills: ["Python", "C", "C#", "Java", "TypeScript", "JavaScript", "SQL", "RISC-V", "SystemVerilog"]
+  },
+  {
+    title: "Libraries & Frameworks",
+    skills: ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "FastAPI", "Flask", "React", "ASP.NET"]
+  },
+  {
+    title: "Tools & Systems",
+    skills: ["Docker", "Git", "GitHub Actions", "VS Code", "LaTeX", "Visual Studio", "Azure DevOps", "AWS"]
+  },
+  {
+    title: "Databases",
+    skills: ["MySQL", "PostgreSQL", "MongoDB"]
   }
-  
+];
+
+export default function About() {
+  return (
+    <section id="about" className="section about-section">
+      {/* Info Section */}
+      <div className="info-section">
+        <div className="info-photo-rect">
+          <img src="/photo.png" alt="Portrait" className="info-img" />
+        </div>
+        <div className="info-details">
+          <p className="info-bio-text">
+            I'm a computer science student passionate about AI, interactive
+            systems, and clean software architecture. I enjoy building tools
+            that balance technical rigor with thoughtful design.
+          </p>
+        </div>
+      </div>
+
+      <div className="about-container">
+        {/* Technologies Section */}
+        {skillCategories.map((category) => (
+          <div className="skills-block" key={category.title}>
+            <h2>{category.title}</h2>
+            <div className="skills-tiles">
+              {category.skills.map((skill) => (
+                <div className="skill-tile" key={skill}>
+                  <div className="skill-icon">{skill[0]}</div>
+                  <span className="skill-name">{skill}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

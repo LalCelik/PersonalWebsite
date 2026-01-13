@@ -1,9 +1,9 @@
 export default function Projects() {
     return (
-      <main className="page">
-        <h1>Projects</h1>
-        <p>Showcase your detailed projects here with links or galleries.</p>
-      </main>
+      <section id="projects" className="section">
+        <h2>Projects</h2>
+        <p>Your projects go here.</p>
+      </section>
     );
   }
   

@@ -2,8 +2,8 @@ import { Contact } from "../components/Contact.js";
 
 export default function ContactPage() {
   return (
-    <main className="page">
+    <section id="contact" className="section">
       <Contact />
-    </main>
+    </section>
   );
 }
