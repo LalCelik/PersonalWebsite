@@ -43,30 +43,6 @@ export function Contact() {
               </div>
             </div>
           </div>
-
-          <div className="contact-form-wrapper">
-            <h3>Send a Message</h3>
-            <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
-              <div className="form-field">
-                <label htmlFor="name">Name</label>
-                <input id="name" name="name" placeholder="Your name" />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="email">Email</label>
-                <input id="email" name="email" placeholder="your.email@example.com" />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="message">Message</label>
-                <textarea id="message" name="message" rows={5} placeholder="Your message..." />
-              </div>
-
-              <button type="submit" className="contact-submit">
-                Send Message
-              </button>
-            </form>
-          </div>
         </div>
       </div>
     </section>
