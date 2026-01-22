@@ -1,30 +1,53 @@
+import { useEffect, useRef } from "react";
+
 export default function Home() {
+  const homeRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (homeRef.current) {
+        const rect = homeRef.current.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        // Calculate offset from center (reduced movement)
+        const offsetX = (e.clientX - centerX) * 0.1;
+        const offsetY = (e.clientY - centerY) * 0.1;
+
+        homeRef.current.style.setProperty("--mouse-x", `${centerX + offsetX}px`);
+        homeRef.current.style.setProperty("--mouse-y", `${centerY + offsetY}px`);
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   return (
-    <section id="home" className="home">
+    <section id="home" className="home" ref={homeRef}>
       <div className="home-inner">
         <div className="home-content">
           <h1>Lal Celikbilek</h1>
-          <p>
-            AI/ML Engineer | Software Engineer | Full-stack Engineer | Researcher
-            Software & AI engineer building thoughtful, human-centered systems.
-            Avaliablity: May 2026
-          </p>
+          <p className="home-title">AI/ML Engineer, Full-stack Developer</p>
+          <p className="home-description">
+            blah blah blah blah. lah blah blah blah. lah blah blah blah.  </p>
+          <p className="home-description">Avaliablity: May 2026</p>
         </div>
       </div>
       <div className="skyline-container">
         <div className="skyline-repeat">
           <img
-            src="/boston.png"
+            src="/boston1.png"
             alt="Boston Skyline"
             className="skyline-img"
           />
           <img
-            src="/boston.png"
+            src="/boston1.png"
             alt="Boston Skyline"
             className="skyline-img"
           />
           <img
-            src="/boston.png"
+            src="/boston1.png"
             alt="Boston Skyline"
             className="skyline-img"
           />

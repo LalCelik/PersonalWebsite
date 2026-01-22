@@ -77,6 +77,19 @@ export default function About() {
           ))}
         </div>
 
+        <div className="education-card-container">
+          <div className="education-card">
+            <h2>Education</h2>
+            <div className="education-content">
+              <div className="education-item">
+                <h3>University Name</h3>
+                <p className="education-degree">Degree, Major</p>
+                <p className="education-date">Year - Year</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="scroll-arrow-container">
           <button className="scroll-arrow" onClick={scrollToHobbies} aria-label="Scroll to hobbies">
             ↓
@@ -89,6 +102,20 @@ export default function About() {
           <h2>My Hobbies and Interests</h2>
           <div className="hobbies-content">
             <p>add the activities / leaderhsip things here // Content about hobbies and interests will go here.</p>
+          </div>
+        </div>
+
+        <div className="education-container">
+          <div className="education-left">
+            <h2>Education</h2>
+          </div>
+          <div className="education-right">
+            <h3>Courses</h3>
+            <ul className="courses-list">
+              <li>Course 1</li>
+              <li>Course 2</li>
+              <li>Course 3</li>
+            </ul>
           </div>
         </div>
       </section>
