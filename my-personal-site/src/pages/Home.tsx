@@ -14,8 +14,14 @@ export default function Home() {
         const offsetX = (e.clientX - centerX) * 0.1;
         const offsetY = (e.clientY - centerY) * 0.1;
 
+        // Calculate distance from center (0 to 1, where 1 is edge of screen)
+        const distanceX = Math.abs(e.clientX - centerX) / centerX;
+        const distanceY = Math.abs(e.clientY - centerY) / centerY;
+        const distance = Math.min(Math.sqrt(distanceX * distanceX + distanceY * distanceY), 1);
+
         homeRef.current.style.setProperty("--mouse-x", `${centerX + offsetX}px`);
         homeRef.current.style.setProperty("--mouse-y", `${centerY + offsetY}px`);
+        homeRef.current.style.setProperty("--distance-from-center", `${distance}`);
       }
     };
 

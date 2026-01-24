@@ -26,11 +26,6 @@ const getLogoFilename = (skill: string) => {
 };
 
 export default function About() {
-  const scrollToHobbies = () => {
-    const hobbiesSection = document.getElementById('hobbies');
-    hobbiesSection?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <>
       <section id="about" className="section about-section">
@@ -57,7 +52,7 @@ export default function About() {
               <h2>{category.title}</h2>
               <div className="skills-tiles">
                 {category.skills.map((skill) => (
-                  <div className="skill-tile" key={skill}>
+                  <div className="skill-tile" key={skill} data-skill={skill}>
                     <img
                       src={`/logos/${getLogoFilename(skill)}.png`}
                       alt={skill}
@@ -77,47 +72,42 @@ export default function About() {
           ))}
         </div>
 
-        <div className="education-card-container">
-          <div className="education-card">
-            <h2>Education</h2>
-            <div className="education-content">
-              <div className="education-item">
-                <h3>University Name</h3>
-                <p className="education-degree">Degree, Major</p>
-                <p className="education-date">Year - Year</p>
+        <div className="education-cards-wrapper">
+          <div className="education-card education-card-large">
+            <div className="education-card-wrapper">
+              <div className="education-top-section">
+                <img src="/NEU.png" alt="Northeastern University" className="education-logo" />
+                <div className="education-content">
+                  <div className="education-item">
+                    <h3>Northeastern University</h3>
+                    <p className="education-degree">B.S. in Computer Science + concentration in Artificial Intelligence</p>
+                    <p className="education-degree">Minor in Business Administration</p>
+                    <p className="education-date">2022 - 2026</p>
+                  </div>
+                </div>
               </div>
+              <p className="education-coursework"><strong>Relevant Coursework:</strong> Machine Learning, Practical Neural Networks, Artificial Intelligence, Natural Language Processing, Algorithms and Data Structures, Computer Systems, Fundamentals of Computer Organization, Database Design, Web Development</p>
+            </div>
+          </div>
+
+          <div className="education-card education-card-small">
+            <div className="education-card-wrapper">
+              <div className="education-top-section">
+                <img src="/berkshireschool.png" alt="Berkshire School" className="education-logo" />
+                <div className="education-content">
+                  <div className="education-item">
+                    <h3>Berkshire School</h3>
+                    <p className="education-degree">High School</p>
+                    <p className="education-degree">Shefield, MA</p>
+                    <p className="education-date">2019 - 2022</p>
+                  </div>
+                </div>
+              </div>
+              <p className="education-coursework"><strong>Relevant Coursework:</strong> High Honor Roll, Distinction in Science & Art</p>
             </div>
           </div>
         </div>
 
-        <div className="scroll-arrow-container">
-          <button className="scroll-arrow" onClick={scrollToHobbies} aria-label="Scroll to hobbies">
-            ↓
-          </button>
-        </div>
-      </section>
-
-      <section id="hobbies" className="hobbies-section">
-        <div className="hobbies-container">
-          <h2>My Hobbies and Interests</h2>
-          <div className="hobbies-content">
-            <p>add the activities / leaderhsip things here // Content about hobbies and interests will go here.</p>
-          </div>
-        </div>
-
-        <div className="education-container">
-          <div className="education-left">
-            <h2>Education</h2>
-          </div>
-          <div className="education-right">
-            <h3>Courses</h3>
-            <ul className="courses-list">
-              <li>Course 1</li>
-              <li>Course 2</li>
-              <li>Course 3</li>
-            </ul>
-          </div>
-        </div>
       </section>
     </>
   );
