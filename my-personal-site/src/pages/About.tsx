@@ -35,12 +35,12 @@ export default function About() {
             <img src="/photo.png" alt="Portrait" className="info-img" />
           </div>
           <div className="info-details">
+            <h1 className="info-heading">Hello, I'm Lal!</h1>
             <p className="info-bio-text">
-              I'm a computer science student passionate about AI, interactive
-              systems, and clean software architecture. I enjoy building tools
-              that balance technical rigor with thoughtful design.
-
-              citizenships / home town
+              I am a Computer Science student at Northeastern University concentrating in Artificial Intelligence with a minor in Business Administration. My interests include machine learning, backend development, and full-stack engineering, particularly in building software that can be applied across industries.
+            </p>
+            <p className="info-bio-text">
+              I have worked in fintech and SaaS environments, developing production software and adapting solutions to varied operational needs. I enjoy identifying opportunities for machine learning and backend improvements within existing systems and applying my technical background to new domains. I am particularly drawn to learning how unfamiliar industries operate and using that understanding to build effective technical solutions.
             </p>
           </div>
         </div>
@@ -87,6 +87,21 @@ export default function About() {
                 </div>
               </div>
               <p className="education-coursework"><strong>Relevant Coursework:</strong> Machine Learning, Practical Neural Networks, Artificial Intelligence, Natural Language Processing, Algorithms and Data Structures, Computer Systems, Fundamentals of Computer Organization, Database Design, Web Development</p>
+            </div>
+          </div>
+
+          <div className="education-card education-card-small">
+            <div className="education-card-wrapper">
+              <div className="education-top-section">
+                <img src="/LSE_Logo.png" alt="London School of Economics" className="education-logo" />
+                <div className="education-content">
+                  <div className="education-item">
+                    <h3>London School of Economics</h3>
+                    <p className="education-degree">Summer Program</p>
+                    <p className="education-degree">London, UK</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

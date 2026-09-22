@@ -227,6 +227,13 @@
     line-height: 1.6;
 }
 
+.info-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
 .info-bio-text {
     color: #212529;
     font-size: 1.15rem;
@@ -345,71 +352,12 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.35rem 0.6rem;
-    border-radius: 6px;
-    background: #fffaeb;
-    border: 1px solid #000000;
+    border-radius: 999px;
+    background: #f3f5fc;
+    border: 1px solid #d0d0d0;
     color: #212529;
     width: fit-content;
-}
-
-/* Pastel colors based on technology logos - Blue */
-.skill-tile[data-skill="Python"],
-.skill-tile[data-skill="C"],
-.skill-tile[data-skill="TypeScript"],
-.skill-tile[data-skill="SQL"],
-.skill-tile[data-skill="SystemVerilog"],
-.skill-tile[data-skill="NumPy"],
-.skill-tile[data-skill="Docker"],
-.skill-tile[data-skill="VS Code"],
-.skill-tile[data-skill="Azure DevOps"],
-.skill-tile[data-skill="MySQL"],
-.skill-tile[data-skill="PostgreSQL"] {
-    background: #f0f7ff; /* very light pastel blue */
-}
-
-/* Purple */
-.skill-tile[data-skill="C#"],
-.skill-tile[data-skill="Visual Studio"],
-.skill-tile[data-skill="ASP.NET"] {
-    background: #f8f3ff; /* very light pastel purple */
-}
-
-/* Orange */
-.skill-tile[data-skill="Java"],
-.skill-tile[data-skill="TensorFlow"],
-.skill-tile[data-skill="scikit-learn"],
-.skill-tile[data-skill="Git"],
-.skill-tile[data-skill="AWS"] {
-    background: #fff8f0; /* very light pastel orange */
-}
-
-/* Yellow */
-.skill-tile[data-skill="JavaScript"],
-.skill-tile[data-skill="RISC-V"] {
-    background: #fffef0; /* very light pastel yellow */
-}
-
-/* Red/Orange */
-.skill-tile[data-skill="PyTorch"] {
-    background: #fff3f0; /* very light pastel red/orange */
-}
-
-/* Green */
-.skill-tile[data-skill="FastAPI"],
-.skill-tile[data-skill="LaTeX"],
-.skill-tile[data-skill="MongoDB"] {
-    background: #f3fcf6; /* very light pastel green */
-}
-
-/* Gray */
-.skill-tile[data-skill="Flask"],
-.skill-tile[data-skill="GitHub Actions"] {
-    background: #f8f8f8; /* very light pastel gray */
-}
-
-/* Cyan */
-.skill-tile[data-skill="React"] {
-    background: #f0fcff; /* very light pastel cyan */
+    font-family: "Muli", sans-serif;
 }
 
 .skill-icon {
@@ -462,7 +410,7 @@
 }
 
 .education-card-large {
-    grid-column: span 3;
+    grid-column: span 2;
 }
 
 .education-card-small {
@@ -714,7 +662,7 @@
 
 .experience-container {
     width: 95%;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
@@ -731,7 +679,6 @@
     align-items: center;
     gap: 0;
     padding: 2rem 0;
-    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -898,11 +845,35 @@
     gap: 0.25rem;
 }
 
+.project-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .project-title {
     font-size: 1.25rem;
     font-weight: 600;
     color: #212529;
     margin: 0;
+}
+
+.project-github-link {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.project-github-link:hover {
+    opacity: 1;
+}
+
+.project-github-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .project-subtitle {
