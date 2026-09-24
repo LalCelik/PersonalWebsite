@@ -29,34 +29,20 @@
     border-radius: 999px;
   }
   
-  .contact-header p {
-    color: var(--muted-foreground, #6b7280);
-    font-size: 0.975rem;
-  }
-  
   /* Grid layout */
   .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    display: flex;
+    justify-content: center;
     max-width: 960px;
     margin: 0 auto;
   }
-  
-  @media (min-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr 1.1fr;
-    }
+
+  /* Info cards */
+  .contact-info {
+    width: 100%;
+    max-width: 480px;
   }
-  
-  /* Left side: info cards */
-  .contact-info h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--foreground, #111827);
-    margin-bottom: 1.5rem;
-  }
-  
+
   .contact-info-list {
     display: flex;
     flex-direction: column;
@@ -65,7 +51,7 @@
   
   .contact-info-item {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.9rem;
     padding: 0.8rem 1rem;
     border-radius: 0.75rem;
@@ -153,7 +139,7 @@
   .form-field textarea:focus {
     border-color: var(--ring, #111827);
     box-shadow: 0 0 0 1px var(--ring, #111827);
-    background: #ffffff;
+    background: var(--card, #ffffff);
   }
   
   .contact-submit {

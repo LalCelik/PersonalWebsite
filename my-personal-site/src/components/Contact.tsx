@@ -1,25 +1,21 @@
 // src/components/Contact.tsx
 import "../styles/Contact.css";
+import { GithubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./SocialIcons.js";
 
 export function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="contact-container">
         <div className="contact-header">
-          <h2>Get In Touch</h2>
+          <h2>Contact</h2>
           <div className="contact-header-underline" />
-          <p>
-            Have a project in mind? Let&apos;s work together to create
-            something amazing.
-          </p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-info">
-            <h3>Contact Information</h3>
             <div className="contact-info-list">
               <a href="mailto:your.email@example.com" className="contact-info-item">
-                <div className="contact-info-icon-fallback">✉️</div>
+                <div className="contact-info-icon"><MailIcon size={18} /></div>
                 <div>
                   <p className="contact-info-label">Email</p>
                   <p className="contact-info-value">your.email@example.com</p>
@@ -27,20 +23,28 @@ export function Contact() {
               </a>
 
               <a href="tel:+15551234567" className="contact-info-item">
-                <div className="contact-info-icon-fallback">📞</div>
+                <div className="contact-info-icon"><PhoneIcon size={18} /></div>
                 <div>
                   <p className="contact-info-label">Phone</p>
                   <p className="contact-info-value">+1 (555) 123-4567</p>
                 </div>
               </a>
 
-              <div className="contact-info-item">
-                <div className="contact-info-icon-fallback">📍</div>
+              <a href="https://github.com/LalCelik" target="_blank" rel="noopener noreferrer" className="contact-info-item">
+                <div className="contact-info-icon"><GithubIcon size={18} /></div>
                 <div>
-                  <p className="contact-info-label">Location</p>
-                  <p className="contact-info-value">San Francisco, CA</p>
+                  <p className="contact-info-label">GitHub</p>
+                  <p className="contact-info-value">github.com/LalCelik</p>
                 </div>
-              </div>
+              </a>
+
+              <a href="https://linkedin.com/in/lalcelikbilek" target="_blank" rel="noopener noreferrer" className="contact-info-item">
+                <div className="contact-info-icon"><LinkedInIcon size={18} /></div>
+                <div>
+                  <p className="contact-info-label">LinkedIn</p>
+                  <p className="contact-info-value">linkedin.com/in/lalcelikbilek</p>
+                </div>
+              </a>
             </div>
           </div>
         </div>

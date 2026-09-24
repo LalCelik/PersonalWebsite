@@ -1,10 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
   box-sizing: border-box;
+}
+
+:root {
+  /* palette */
+  --palette-blue: #929fb5;
+  --palette-blue-light: #d7d5e7;
+  --palette-cream: #f7f3f3;
+  --palette-taupe: #d5c5c3;
+
+  --bg-page: var(--palette-cream);
+  --bg-page-alt: var(--palette-cream);
+  --bg-card: #ffffff;
+  --border-color: var(--palette-taupe);
+  --border-medium: var(--palette-blue-light);
+  --border-strong: var(--palette-blue);
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #6c757d;
+
+  --skill-tile-bg: #f3f5fc;
+  --skill-tile-border: #d0d0d0;
+  --skill-icon-bg: #e9ecef;
+
+  --navbar-bg: rgba(247, 243, 243, 0.78);
+  --navbar-border: rgba(213, 197, 195, 0.6);
+  --accent-shadow: 146, 159, 181;
+  --border-strong-foreground: #ffffff;
+
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
+  --card: var(--bg-card);
+  --border: var(--border-color);
+  --primary: #111827;
+  --primary-foreground: #ffffff;
+  --accent: #ebeaf2;
+  --muted-foreground: var(--text-muted);
+  --input-background: #f3f3f5;
+  --ring: #111827;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0d1210;
+  --bg-page-alt: #0d1210;
+  --bg-card: #2a2a2c;
+  --border-color: #1c2622;
+  --border-medium: #37666c;
+  --border-strong: #37666c;
+  --text-primary: #f1f3f5;
+  --text-secondary: #cbd2d9;
+  --text-muted: #9aa4b2;
+
+  --skill-tile-bg: #262b35;
+  --skill-tile-border: #3a4150;
+  --skill-icon-bg: #2e343f;
+
+  --navbar-bg: rgba(13, 18, 16, 0.75);
+  --navbar-border: rgba(55, 102, 108, 0.5);
+  --accent-shadow: 55, 102, 108;
+  --border-strong-foreground: #f7f3f3;
+
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
+  --card: var(--bg-card);
+  --border: var(--border-color);
+  --primary: #e5e7eb;
+  --primary-foreground: #111827;
+  --accent: #2c544b;
+  --muted-foreground: var(--text-muted);
+  --input-background: #2c544b;
+  --ring: #37666c;
 }
 
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app {

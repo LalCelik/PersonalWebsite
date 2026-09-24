@@ -1,3 +1,5 @@
+import CircuitDecoration from "../components/CircuitDecoration.js";
+
 const experiences = [
   {
     company: "MasterControl",
@@ -42,7 +44,10 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="section experience-section">
+    <div className="deco-page">
+      <CircuitDecoration />
+
+      <section id="experience" className="section experience-section">
       <div className="experience-container">
         <h2>Experience</h2>
         <div className="experience-timeline">
@@ -83,5 +88,6 @@ export default function Experience() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

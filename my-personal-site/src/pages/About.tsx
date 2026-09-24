@@ -1,3 +1,5 @@
+import CircuitDecoration from "../components/CircuitDecoration.js";
+
 const skillCategories = [
   {
     title: "Languages",
@@ -27,7 +29,9 @@ const getLogoFilename = (skill: string) => {
 
 export default function About() {
   return (
-    <>
+    <div className="deco-page">
+      <CircuitDecoration />
+
       <section id="about" className="section about-section">
         {/* Info Section */}
         <div className="info-section">
@@ -37,7 +41,7 @@ export default function About() {
           <div className="info-details">
             <h1 className="info-heading">Hello, I'm Lal!</h1>
             <p className="info-bio-text">
-              I am a Computer Science student at Northeastern University concentrating in Artificial Intelligence with a minor in Business Administration. My interests include machine learning, backend development, and full-stack engineering, particularly in building software that can be applied across industries.
+              I am an M.S. in Robotics student at Northwestern University, after completing a B.S. in Computer Science concentrating in Artificial Intelligence with a minor in Business Administration at Northeastern University. My interests include machine learning, robotics, backend development, and full-stack engineering, particularly in building software that can be applied across industries.
             </p>
             <p className="info-bio-text">
               I have worked in fintech and SaaS environments, developing production software and adapting solutions to varied operational needs. I enjoy identifying opportunities for machine learning and backend improvements within existing systems and applying my technical background to new domains. I am particularly drawn to learning how unfamiliar industries operate and using that understanding to build effective technical solutions.
@@ -76,6 +80,22 @@ export default function About() {
           <div className="education-card education-card-large">
             <div className="education-card-wrapper">
               <div className="education-top-section">
+                <img src="/NW.png" alt="Northwestern University" className="education-logo" />
+                <div className="education-content">
+                  <div className="education-item">
+                    <h3>Northwestern University</h3>
+                    <p className="education-degree">M.S. in Robotics</p>
+                    <p className="education-date">2026 - 2028</p>
+                  </div>
+                </div>
+              </div>
+              <p className="education-coursework"><strong>Relevant Coursework:</strong> Robotic Manipulation, Computer Vision, Control Systems, Machine Learning for Robotics</p>
+            </div>
+          </div>
+
+          <div className="education-card education-card-large">
+            <div className="education-card-wrapper">
+              <div className="education-top-section">
                 <img src="/NEU.png" alt="Northeastern University" className="education-logo" />
                 <div className="education-content">
                   <div className="education-item">
@@ -89,41 +109,9 @@ export default function About() {
               <p className="education-coursework"><strong>Relevant Coursework:</strong> Machine Learning, Practical Neural Networks, Artificial Intelligence, Natural Language Processing, Algorithms and Data Structures, Computer Systems, Fundamentals of Computer Organization, Database Design, Web Development</p>
             </div>
           </div>
-
-          <div className="education-card education-card-small">
-            <div className="education-card-wrapper">
-              <div className="education-top-section">
-                <img src="/LSE_Logo.png" alt="London School of Economics" className="education-logo" />
-                <div className="education-content">
-                  <div className="education-item">
-                    <h3>London School of Economics</h3>
-                    <p className="education-degree">Summer Program</p>
-                    <p className="education-degree">London, UK</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="education-card education-card-small">
-            <div className="education-card-wrapper">
-              <div className="education-top-section">
-                <img src="/berkshireschool.png" alt="Berkshire School" className="education-logo" />
-                <div className="education-content">
-                  <div className="education-item">
-                    <h3>Berkshire School</h3>
-                    <p className="education-degree">High School</p>
-                    <p className="education-degree">Shefield, MA</p>
-                    <p className="education-date">2019 - 2022</p>
-                  </div>
-                </div>
-              </div>
-              <p className="education-coursework"><strong>Relevant Coursework:</strong> High Honor Roll, Distinction in Science & Art</p>
-            </div>
-          </div>
         </div>
 
       </section>
-    </>
+    </div>
   );
 }
