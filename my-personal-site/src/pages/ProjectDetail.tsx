@@ -27,7 +27,7 @@ export default function ProjectDetail() {
       <div className="project-detail-container">
         <Link to="/" className="project-detail-back">← Back to Projects</Link>
 
-        <img src="/project-placeholder.svg" alt="" className="project-detail-image" />
+        <img src={project.heroImage ?? "/project-placeholder.svg"} alt="" className="project-detail-image" />
 
         <div className="project-detail-header">
           <div className="project-title-row">
@@ -50,12 +50,6 @@ export default function ProjectDetail() {
           {project.date && <p className="project-date">{project.date}</p>}
         </div>
 
-        <ul className="project-detail-bullets">
-          {project.bullets.map((bullet, index) => (
-            <li key={index}>{bullet}</li>
-          ))}
-        </ul>
-
         <div className="project-tech">
           {project.technologies.map((tech) => {
             const hasLogo = technologiesWithLogos.has(tech);
@@ -75,6 +69,72 @@ export default function ProjectDetail() {
               </div>
             );
           })}
+        </div>
+
+        <div className="project-detail-body">
+          <h2 className="project-detail-section-heading">Summary</h2>
+          <ul className="project-detail-bullets">
+            {project.bullets.map((bullet, index) => (
+              <li key={index}>{bullet}</li>
+            ))}
+          </ul>
+
+          {project.details && project.details.length > 0 && (
+            <>
+              <h2 className="project-detail-section-heading">Details</h2>
+              <div className="project-detail-sections">
+                {project.details.map((section) => (
+                  <div className="project-detail-subsection" key={section.heading}>
+                    <h3>{section.heading}</h3>
+                    <p>{section.body}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {project.media?.video && (
+            <>
+              <h2 className="project-detail-section-heading">Demo</h2>
+              <figure className="project-detail-figure">
+                <video
+                  className="project-detail-video"
+                  controls
+                  preload="metadata"
+                  src={project.media.video.src}
+                />
+                {project.media.video.caption && <figcaption>{project.media.video.caption}</figcaption>}
+              </figure>
+            </>
+          )}
+
+          {project.media?.images && project.media.images.length > 0 && (
+            <>
+              <h2 className="project-detail-section-heading">Results</h2>
+              <div className="project-detail-images">
+                {project.media.images.map((image) => (
+                  <figure className="project-detail-figure" key={image.src}>
+                    <img src={image.src} alt={image.alt} />
+                    {image.caption && <figcaption>{image.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+
+          {project.media?.audio && project.media.audio.length > 0 && (
+            <>
+              <h2 className="project-detail-section-heading">Listen to the Output</h2>
+              <div className="project-detail-audio-list">
+                {project.media.audio.map((clip) => (
+                  <div className="project-detail-audio-item" key={clip.src}>
+                    <span className="project-detail-audio-label">{clip.label}</span>
+                    <audio controls src={clip.src} />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -14,21 +14,21 @@ export function Contact() {
         <div className="contact-grid">
           <div className="contact-info">
             <div className="contact-info-list">
-              <a href="mailto:your.email@example.com" className="contact-info-item">
+              <a href="mailto:lalcelikbilek7@gmail.com" className="contact-info-item">
                 <div className="contact-info-icon"><MailIcon size={18} /></div>
                 <div>
                   <p className="contact-info-label">Email</p>
-                  <p className="contact-info-value">your.email@example.com</p>
+                  <p className="contact-info-value">lalcelikbilek7@gmail.com</p>
                 </div>
               </a>
 
-              <a href="tel:+15551234567" className="contact-info-item">
+              <div className="contact-info-item contact-info-item-static">
                 <div className="contact-info-icon"><PhoneIcon size={18} /></div>
                 <div>
                   <p className="contact-info-label">Phone</p>
-                  <p className="contact-info-value">+1 (555) 123-4567</p>
+                  <p className="contact-info-value">(413) 379-4981</p>
                 </div>
-              </a>
+              </div>
 
               <a href="https://github.com/LalCelik" target="_blank" rel="noopener noreferrer" className="contact-info-item">
                 <div className="contact-info-icon"><GithubIcon size={18} /></div>
@@ -38,11 +38,11 @@ export function Contact() {
                 </div>
               </a>
 
-              <a href="https://linkedin.com/in/lalcelikbilek" target="_blank" rel="noopener noreferrer" className="contact-info-item">
+              <a href="https://www.linkedin.com/in/zeynep-lal-celikbilek/" target="_blank" rel="noopener noreferrer" className="contact-info-item">
                 <div className="contact-info-icon"><LinkedInIcon size={18} /></div>
                 <div>
                   <p className="contact-info-label">LinkedIn</p>
-                  <p className="contact-info-value">linkedin.com/in/lalcelikbilek</p>
+                  <p className="contact-info-value">linkedin.com/in/zeynep-lal-celikbilek</p>
                 </div>
               </a>
             </div>

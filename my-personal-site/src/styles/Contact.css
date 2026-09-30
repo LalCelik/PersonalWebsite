@@ -69,6 +69,16 @@
     transform: translateY(-1px);
     background-color: var(--accent, #f3f4f6);
   }
+
+  .contact-info-item-static {
+    cursor: default;
+  }
+
+  .contact-info-item-static:hover {
+    box-shadow: none;
+    transform: none;
+    background-color: var(--card, #ffffff);
+  }
   
   .contact-info-icon {
     display: inline-flex;

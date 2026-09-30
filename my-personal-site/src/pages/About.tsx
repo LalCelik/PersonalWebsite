@@ -41,10 +41,10 @@ export default function About() {
           <div className="info-details">
             <h1 className="info-heading">Hello, I'm Lal!</h1>
             <p className="info-bio-text">
-              I am an M.S. in Robotics student at Northwestern University, after completing a B.S. in Computer Science concentrating in Artificial Intelligence with a minor in Business Administration at Northeastern University. My interests include machine learning, robotics, backend development, and full-stack engineering, particularly in building software that can be applied across industries.
+              I am an M.S. in Robotics student at Northwestern University, after completing a B.S. in Computer Science concentrating in Artificial Intelligence with a minor in Business Administration at Northeastern University. My background is in machine learning and software engineering, and I am now focused on applying that foundation to robotics, combining perception, learning-based decision-making, and real-time systems to build machines that can sense and act in the physical world.
             </p>
             <p className="info-bio-text">
-              I have worked in fintech and SaaS environments, developing production software and adapting solutions to varied operational needs. I enjoy identifying opportunities for machine learning and backend improvements within existing systems and applying my technical background to new domains. I am particularly drawn to learning how unfamiliar industries operate and using that understanding to build effective technical solutions.
+              Most of my professional experience has been in applied machine learning, building and evaluating NLP and embedding-based systems at MasterControl, with full-stack and backend experience from SEI Investments and Microsoft along the way. I am drawn to the parts of that work that carry over directly into robotics, including model evaluation and working with sensor and language data. I am particularly drawn to applying that background to projects like hand-eye calibration and vision-guided manipulation with a robotic arm.
             </p>
           </div>
         </div>

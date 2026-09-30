@@ -3,19 +3,19 @@ import CircuitDecoration from "../components/CircuitDecoration.js";
 const experiences = [
   {
     company: "MasterControl",
-    role: "AI and Machine Learning Co-op",
-    location: "Remote / Salt Lake City",
+    role: "AI and Machine Learning Engineer Co-op",
+    location: "Boston, MA",
     date: "Jul. 2025 – Dec. 2025",
     bullets: [
-      "Developed and deployed AI-driven solutions for biotechnology manufacturing clients, integrating multilingual and intelligent automation features into regulatory and quality management workflows at MasterControl.",
-      "Built backend AI pipelines and agentic ML workflows, including a production-grade embeddings service for semantic search and similarity matching, deployed with Calico and Terraform, and validated through load testing and NLP evaluation metrics (BLEU, BERTScore, ROUGE)."
+      "Developed multilingual document translation supporting 3 languages within a production ML workflow, expanding platform accessibility for global users.",
+      "Designed and executed production-scale load tests for semantic search embeddings, evaluating model performance and throughput under high-traffic conditions."
     ],
     logo: "/companies/mastercontrol.png",
     technologies: ["Python", "PyTorch", "FastAPI", "Docker", "AWS"]
   },
   {
     company: "SEI Investments Company",
-    role: "Software Engineering Co-op",
+    role: "Software Engineer Co-op",
     location: "Boston, MA",
     date: "Jul. 2024 – Dec. 2024",
     bullets: [
@@ -28,7 +28,7 @@ const experiences = [
   },
   {
     company: "Microsoft",
-    role: "Web/Software Development Intern",
+    role: "Web/Software Developer Intern",
     location: "Istanbul, Turkey",
     date: "Jul. 2023 – Aug. 2023",
     bullets: [
