@@ -19,6 +19,11 @@ export type ProjectVideo = {
   caption?: string;
 };
 
+export type ProjectPaper = {
+  href: string;
+  label: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -35,6 +40,7 @@ export type Project = {
     audio?: ProjectAudio[];
     video?: ProjectVideo;
   };
+  paper?: ProjectPaper;
 };
 
 export const technologiesWithLogos = new Set([
@@ -49,11 +55,72 @@ export const getLogoFilename = (tech: string) => {
 
 export const projects: Project[] = [
   {
+    slug: "handwritten-math-expression-recognition",
+    title: "Handwritten Mathematical Expression Recognition",
+    technologies: ["Python", "PyTorch", "CNN", "BLSTM", "Transformer", "CROHME"],
+    date: "Jan. 2025",
+    link: "https://github.com/gcooper407/translating-handwritten-equations",
+    summary:
+      "Built a system that converts handwritten math expressions into LaTeX, comparing CNN, BLSTM-CTC, and Transformer encoder-decoder approaches on 12K+ equations from CROHME 2023.",
+    bullets: [
+      "Built a CNN-based visual symbol classifier for handwritten mathematical expressions, trained on 12K+ equations, and designed the image preprocessing and tokenization pipeline for image-to-LaTeX generation.",
+      "Evaluated CNN, BLSTM-CTC, and Transformer architectures for converting handwritten images into structured LaTeX output, contributing to a pipeline that achieved a 38.47 BLEU score and 38.78% exact match rate.",
+      "Found that the CNN baseline (0.049 BLEU, 3.46% accuracy) and a BLSTM-CTC sequence model (BLEU near 0) both failed to reconstruct full expressions, showing why an attention-based, alignment-free approach was needed."
+    ],
+    details: [
+      {
+        heading: "Team",
+        body: "Collaborated with two Northeastern classmates, Griffin Cooper and Kaito Minami, as a comparative study for an AAAI-formatted research paper: a CNN symbol classifier, a BLSTM-CTC sequence model, and a from-scratch Transformer encoder-decoder, each evaluated on the same CROHME 2023 splits."
+      },
+      {
+        heading: "CNN Baseline",
+        body: "Segmented equations into individual symbols with OpenCV connected components, ordered them left to right, and classified each 64x64 crop with a small CNN (two conv+pool blocks into a 256-unit fully connected layer). It classified isolated symbols reasonably well but had no way to represent relationships like exponents or fractions once the expression was cut apart, landing at a 0.049 BLEU score and 3.46% accuracy on full expressions."
+      },
+      {
+        heading: "BLSTM + CTC",
+        body: "Fed a DenseNet-121 feature map through 2D positional encoding into a bidirectional LSTM trained with CTC loss, first exploring an online, stroke-based tree decoder before settling on this simpler offline sequence formulation. CTC loss converged cleanly, but BLEU never rose above 0: the output looked like LaTeX syntactically without being mathematically meaningful, showing that alignment-free training alone was not enough without more explicit structural modeling."
+      },
+      {
+        heading: "Transformer Architecture",
+        body: "Paired a pretrained DenseNet-121 backbone with 2D positional encoding to turn the image into a spatial token sequence, then decoded LaTeX autoregressively with a from-scratch Transformer decoder (d_model=256, 8 heads, 3 layers) using masked self-attention and cross-attention to the image features, trained with Adam, a ReduceLROnPlateau scheduler, and early stopping."
+      },
+      {
+        heading: "Results & Error Analysis",
+        body: "Reached 38.47 BLEU and a 38.78% exact match rate on the CROHME 2023 test set (34.38 BLEU / 37.50% on validation), a large step up from the CNN and BLSTM baselines. Remaining errors mostly came from cluttered handwriting, rare symbols, and nested-superscript ambiguity, plus 'false negatives' where the prediction was mathematically identical to the target but used different LaTeX formatting (e.g., \\sqrt2 vs. \\sqrt{2})."
+      }
+    ],
+    heroImage: "/handwritten-math/hero.png",
+    media: {
+      images: [
+        {
+          src: "/handwritten-math/dataset_samples.png",
+          alt: "Four CROHME 2023 test samples showing a handwritten equation next to its ground-truth LaTeX",
+          caption: "Example CROHME 2023 test cases: handwritten input paired with its ground-truth LaTeX."
+        },
+        {
+          src: "/handwritten-math/cnn_loss_curves.png",
+          alt: "Training and validation loss curves for the CNN symbol classifier over 20 epochs",
+          caption: "CNN symbol classifier training/validation loss over 20 epochs, converging near 0 as the model memorized the training symbols."
+        },
+        {
+          src: "/handwritten-math/model_comparison.png",
+          alt: "Bar chart comparing average BLEU on the CROHME 2023 test set for CNN, BLSTM+CTC, and Transformer",
+          caption: "The Transformer was the only model that reconstructed full expressions: 38.47 BLEU vs. 4.92 (CNN) and 0.0 (BLSTM + CTC)."
+        }
+      ]
+    },
+    paper: {
+      href: "/HMER_Research_Project.pdf",
+      label: "Read the full paper (PDF)"
+    }
+  },
+  {
     slug: "vision-guided-pen-retrieval-arm",
     title: "Vision-Guided Pen Retrieval Arm",
     technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "Interbotix PX100"],
     date: "Sep. 2026",
     link: "https://github.com/LalCelik/PenChallenge",
+    heroImage: "/robot1.png",
     summary:
       "Built a perception-to-action pipeline that uses an Intel RealSense camera and hand-eye calibration to let a 4-DOF Interbotix arm locate and grasp a pen on its own.",
     bullets: [
@@ -134,32 +201,6 @@ export const projects: Project[] = [
         { src: "/music-nlp/transformer_sample_2.m4a", label: "Transformer generation" }
       ]
     }
-  },
-  {
-    slug: "handwritten-math-expression-recognition",
-    title: "Handwritten Mathematical Expression Recognition",
-    technologies: ["Python", "PyTorch", "CNN", "BLSTM", "Transformer", "CROHME"],
-    date: "Jan. 2025",
-    summary:
-      "Built a system that converts handwritten math expressions into LaTeX, comparing CNN, BLSTM-CTC, and Transformer encoder-decoder approaches on 12K+ equations from CROHME 2023.",
-    bullets: [
-      "Built a CNN-based visual symbol classifier for handwritten mathematical expressions, trained on 12K+ equations, and designed the image preprocessing and tokenization pipeline for image-to-LaTeX generation.",
-      "Evaluated CNN, BLSTM-CTC, and Transformer architectures for converting handwritten images into structured LaTeX output, contributing to a pipeline that achieved a 38.47 BLEU score and 38.78% exact match rate."
-    ],
-    details: [
-      {
-        heading: "Pipeline",
-        body: "Designed the image preprocessing and tokenization pipeline that turns a rendered handwritten-expression image into a structured sequence of LaTeX tokens, trained on more than 12,000 equations from the CROHME 2023 dataset."
-      },
-      {
-        heading: "Model Comparison",
-        body: "Built a CNN-based visual symbol classifier as a baseline, then compared it against a BLSTM-CTC sequence model and a full Transformer encoder-decoder to see how each handled the jump from isolated symbol recognition to full expression-to-LaTeX generation."
-      },
-      {
-        heading: "Results",
-        body: "The Transformer encoder-decoder came out ahead, with the overall pipeline reaching a 38.47 BLEU score and a 38.78% exact match rate on held-out CROHME expressions."
-      }
-    ]
   },
   {
     slug: "processor-design",

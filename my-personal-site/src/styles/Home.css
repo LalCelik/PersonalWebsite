@@ -1117,6 +1117,27 @@
     height: 36px;
 }
 
+.project-detail-paper-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-page-alt);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-detail-paper-link:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+
 /* responsive */
 @media (max-width: 1100px) {
     .projects-grid {
