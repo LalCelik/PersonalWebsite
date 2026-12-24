@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 80%;
+}
+
 :root {
   /* palette */
   --palette-blue: #929fb5;
