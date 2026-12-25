@@ -3,7 +3,7 @@ import CircuitDecoration from "../components/CircuitDecoration.js";
 const skillCategories = [
   {
     title: "Languages",
-    skills: ["Python", "C", "C#", "Java", "TypeScript", "JavaScript", "SQL", "RISC-V", "SystemVerilog"]
+    skills: ["Python", "C", "Java", "C#", "SQL", "SystemVerilog", "TypeScript", "JavaScript", "RISC-V"]
   },
   {
     title: "Libraries & Frameworks",

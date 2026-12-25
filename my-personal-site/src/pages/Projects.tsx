@@ -96,11 +96,16 @@ export default function Projects() {
       <section className="home-hero">
         <div className="home-hero-inner">
           <div className="home-hero-text">
-            <h1 className="home-hero-name">Lal Celikbilek</h1>
-            <div className="home-hero-lines">
-              <p>AI/ML & Robotics Engineer</p>
-              <p>M.S. in Robotics student @ Northwestern University</p>
-              <p>Available May 2027</p>
+            <div className="home-hero-photo-frame">
+              <img src="/photo.png" alt="Lal Celikbilek" className="home-hero-photo" />
+            </div>
+            <div className="home-hero-text-col">
+              <h1 className="home-hero-name">Lal Celikbilek</h1>
+              <div className="home-hero-lines">
+                <p>AI/ML & Robotics Engineer</p>
+                <p>M.S. in Robotics student @ Northwestern University</p>
+                <p>Available May 2027</p>
+              </div>
             </div>
           </div>
           <div className="home-hero-social">

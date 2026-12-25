@@ -1,4 +1,5 @@
 import CircuitDecoration from "../components/CircuitDecoration.js";
+import { technologiesWithLogos, getLogoFilename } from "../data/projects.js";
 
 const experiences = [
   {
@@ -33,7 +34,7 @@ const experiences = [
     date: "Jul. 2023 – Aug. 2023",
     bullets: [
       "Developed a user interface using HTML and CSS that allowed engineers to access information about their tasks, professional development workshops, and projects.",
-      "Extracted information by utilizing MySQL queries and displayed certain functions on a user interface.",
+      "Wrote MySQL queries to extract task and workshop data and surface it through dedicated views on the UI.",
       "Utilized Python, Flask, MySQL, and PostgreSQL to perform CRUD operations on a Microsoft database.",
       "Collaborated with a group of interns with a focus on Flask implementations and pitched final project to the head of the internship program through Microsoft Azure DevOps."
     ],
@@ -72,14 +73,24 @@ export default function Experience() {
                   ))}
                 </ul>
                 <div className="experience-tech">
-                  {exp.technologies.map((tech) => (
-                    <img
-                      key={tech}
-                      src={`/logos/${tech}.png`}
-                      alt={tech}
-                      className="experience-tech-logo"
-                    />
-                  ))}
+                  {exp.technologies.map((tech) => {
+                    const hasLogo = technologiesWithLogos.has(tech);
+                    return (
+                      <div className="skill-tile" key={tech}>
+                        {hasLogo && (
+                          <img
+                            src={`/logos/${getLogoFilename(tech)}.png`}
+                            alt={tech}
+                            className="skill-icon-img"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        )}
+                        <span className="skill-name">{tech}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               {index < experiences.length - 1 && <div className="experience-connector" />}

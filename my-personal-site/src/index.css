@@ -25,9 +25,9 @@ html {
   --text-secondary: #495057;
   --text-muted: #6c757d;
 
-  --skill-tile-bg: #f3f5fc;
-  --skill-tile-border: #d0d0d0;
-  --skill-icon-bg: #e9ecef;
+  --skill-tile-bg: #f1eef9;
+  --skill-tile-border: #d7d2ea;
+  --skill-icon-bg: #e7e2f3;
 
   --navbar-bg: rgba(247, 243, 243, 0.6);
   --navbar-border: rgba(213, 197, 195, 0.6);
@@ -59,9 +59,9 @@ html {
   --text-secondary: #cbd2d9;
   --text-muted: #9aa4b2;
 
-  --skill-tile-bg: #262b35;
-  --skill-tile-border: #3a4150;
-  --skill-icon-bg: #2e343f;
+  --skill-tile-bg: #28243a;
+  --skill-tile-border: #423c5c;
+  --skill-icon-bg: #322c48;
 
   --navbar-bg: rgba(13, 18, 16, 0.58);
   --navbar-border: rgba(55, 102, 108, 0.5);

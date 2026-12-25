@@ -48,7 +48,8 @@ export type Project = {
 };
 
 export const technologiesWithLogos = new Set([
-  "Python", "PyTorch", "React", "CSharp", "MySQL", "Docker", "Java", "RISC-V ISA", "SystemVerilog", "ROS2"
+  "Python", "PyTorch", "React", "CSharp", "MySQL", "Docker", "Java", "RISC-V ISA", "SystemVerilog", "ROS2",
+  "FastAPI", "AWS", "PostgreSQL", "Git", "Flask", "Azure DevOps"
 ]);
 
 export const getLogoFilename = (tech: string) => {

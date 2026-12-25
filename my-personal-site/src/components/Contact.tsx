@@ -1,6 +1,6 @@
 // src/components/Contact.tsx
 import "../styles/Contact.css";
-import { GithubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./SocialIcons.js";
+import { GithubIcon, LinkedInIcon, MailIcon } from "./SocialIcons.js";
 
 export function Contact() {
   return (
@@ -21,14 +21,6 @@ export function Contact() {
                   <p className="contact-info-value">lalcelikbilek7@gmail.com</p>
                 </div>
               </a>
-
-              <div className="contact-info-item contact-info-item-static">
-                <div className="contact-info-icon"><PhoneIcon size={18} /></div>
-                <div>
-                  <p className="contact-info-label">Phone</p>
-                  <p className="contact-info-value">(413) 379-4981</p>
-                </div>
-              </div>
 
               <a href="https://github.com/LalCelik" target="_blank" rel="noopener noreferrer" className="contact-info-item">
                 <div className="contact-info-icon"><GithubIcon size={18} /></div>
