@@ -5,23 +5,19 @@ export default function CircuitDecoration() {
     <>
       <div className="side-deco side-deco-left">
         {Array.from({ length: DECO_REPEATS }).map((_, i) => (
-          <img
+          <span
             key={i}
-            src="/circuit-left.png"
-            alt=""
+            className={i % 2 === 1 ? "circuit-icon flipped" : "circuit-icon"}
             aria-hidden="true"
-            className={i % 2 === 1 ? "flipped" : undefined}
           />
         ))}
       </div>
       <div className="side-deco side-deco-right">
         {Array.from({ length: DECO_REPEATS }).map((_, i) => (
-          <img
+          <span
             key={i}
-            src="/circuit-left.png"
-            alt=""
+            className={i % 2 === 1 ? "circuit-icon flipped" : "circuit-icon"}
             aria-hidden="true"
-            className={i % 2 === 1 ? "flipped" : undefined}
           />
         ))}
       </div>

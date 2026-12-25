@@ -15,8 +15,8 @@ html {
   --palette-cream: #f7f3f3;
   --palette-taupe: #d5c5c3;
 
-  --bg-page: var(--palette-cream);
-  --bg-page-alt: var(--palette-cream);
+  --bg-page: #c3bfe0 url('/background/bg-light.jpg') no-repeat top center / 100% auto;
+  --bg-page-alt: #c3bfe0 url('/background/bg-light.jpg') no-repeat top center / 100% auto;
   --bg-card: #ffffff;
   --border-color: var(--palette-taupe);
   --border-medium: var(--palette-blue-light);
@@ -29,10 +29,12 @@ html {
   --skill-tile-border: #d0d0d0;
   --skill-icon-bg: #e9ecef;
 
-  --navbar-bg: rgba(247, 243, 243, 0.78);
+  --navbar-bg: rgba(247, 243, 243, 0.6);
   --navbar-border: rgba(213, 197, 195, 0.6);
   --accent-shadow: 146, 159, 181;
   --border-strong-foreground: #ffffff;
+  --circuit-line-color: #9b93c0;
+  --hero-line-color: #333842;
 
   --background: var(--bg-page);
   --foreground: var(--text-primary);
@@ -47,8 +49,8 @@ html {
 }
 
 :root[data-theme="dark"] {
-  --bg-page: #0d1210;
-  --bg-page-alt: #0d1210;
+  --bg-page: #15192e url('/background/bg-dark.jpg') no-repeat top center / 100% auto;
+  --bg-page-alt: #15192e url('/background/bg-dark.jpg') no-repeat top center / 100% auto;
   --bg-card: #2a2a2c;
   --border-color: #1c2622;
   --border-medium: #37666c;
@@ -61,10 +63,12 @@ html {
   --skill-tile-border: #3a4150;
   --skill-icon-bg: #2e343f;
 
-  --navbar-bg: rgba(13, 18, 16, 0.75);
+  --navbar-bg: rgba(13, 18, 16, 0.58);
   --navbar-border: rgba(55, 102, 108, 0.5);
   --accent-shadow: 55, 102, 108;
   --border-strong-foreground: #f7f3f3;
+  --circuit-line-color: #8577c2;
+  --hero-line-color: #e8ebef;
 
   --background: var(--bg-page);
   --foreground: var(--text-primary);

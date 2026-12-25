@@ -22,11 +22,24 @@ function ProjectCard({ project, onNavigate }: { project: Project; onNavigate: (s
         }
       }}
     >
-      <img
-        src={project.heroImage ?? "/project-placeholder.svg"}
-        alt=""
-        className="project-image"
-      />
+      {project.media?.coverVideo || (project.media?.videos && project.media.videos.length > 0) ? (
+        <video
+          className="project-image"
+          src={project.media.coverVideo ?? project.media.videos![0].src}
+          poster={project.heroImage}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        <img
+          src={project.heroImage ?? "/project-placeholder.svg"}
+          alt=""
+          className="project-image"
+        />
+      )}
       <div className="project-header">
         <div className="project-title-row">
           <h3 className="project-title">{project.title}</h3>
@@ -45,7 +58,6 @@ function ProjectCard({ project, onNavigate }: { project: Project; onNavigate: (s
             </a>
           )}
         </div>
-        {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
         {project.date && <p className="project-date">{project.date}</p>}
       </div>
       <p className="project-summary">{project.summary}</p>

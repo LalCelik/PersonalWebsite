@@ -27,7 +27,31 @@ export default function ProjectDetail() {
       <div className="project-detail-container">
         <Link to="/" className="project-detail-back">← Back to Projects</Link>
 
-        <img src={project.heroImage ?? "/project-placeholder.svg"} alt="" className="project-detail-image" />
+        {project.heroVideo ? (
+          <div
+            className={
+              project.heroVideoFit === "contain"
+                ? "project-detail-image project-detail-image-contain"
+                : "project-detail-image"
+            }
+          >
+            <video
+              className={
+                project.heroVideoFit === "contain"
+                  ? "project-detail-hero-video project-detail-hero-video-contain"
+                  : "project-detail-hero-video"
+              }
+              src={project.heroVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          </div>
+        ) : (
+          <img src={project.heroImage ?? "/project-placeholder.svg"} alt="" className="project-detail-image" />
+        )}
 
         <div className="project-detail-header">
           <div className="project-title-row">
@@ -93,18 +117,27 @@ export default function ProjectDetail() {
             </>
           )}
 
-          {project.media?.video && (
+          {project.media?.videos && project.media.videos.length > 0 && (
             <>
               <h2 className="project-detail-section-heading">Demo</h2>
-              <figure className="project-detail-figure">
-                <video
-                  className="project-detail-video"
-                  controls
-                  preload="metadata"
-                  src={project.media.video.src}
-                />
-                {project.media.video.caption && <figcaption>{project.media.video.caption}</figcaption>}
-              </figure>
+              {project.media.videos.map((video) => (
+                <figure
+                  className={
+                    video.size === "small"
+                      ? "project-detail-figure project-detail-figure-small"
+                      : "project-detail-figure"
+                  }
+                  key={video.src}
+                >
+                  <video
+                    className="project-detail-video"
+                    controls
+                    preload="metadata"
+                    src={video.src}
+                  />
+                  {video.caption && <figcaption>{video.caption}</figcaption>}
+                </figure>
+              ))}
             </>
           )}
 

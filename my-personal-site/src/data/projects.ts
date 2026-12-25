@@ -17,6 +17,7 @@ export type ProjectAudio = {
 export type ProjectVideo = {
   src: string;
   caption?: string;
+  size?: "small";
 };
 
 export type ProjectPaper = {
@@ -35,16 +36,19 @@ export type Project = {
   bullets: string[];
   details?: ProjectDetailSection[];
   heroImage?: string;
+  heroVideo?: string;
+  heroVideoFit?: "contain";
   media?: {
     images?: ProjectImage[];
     audio?: ProjectAudio[];
-    video?: ProjectVideo;
+    videos?: ProjectVideo[];
+    coverVideo?: string;
   };
   paper?: ProjectPaper;
 };
 
 export const technologiesWithLogos = new Set([
-  "Python", "PyTorch", "React", "CSharp", "MySQL", "Docker", "Java", "RISC-V ISA", "SystemVerilog"
+  "Python", "PyTorch", "React", "CSharp", "MySQL", "Docker", "Java", "RISC-V ISA", "SystemVerilog", "ROS2"
 ]);
 
 export const getLogoFilename = (tech: string) => {
@@ -54,6 +58,167 @@ export const getLogoFilename = (tech: string) => {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "franka-roboswat",
+    title: "Autonomous Ball Interception \u2013 Franka RoboSwat",
+    subtitle: "ME450 Embedded Systems, Northwestern University",
+    technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "MoveIt"],
+    date: "Dec. 2026",
+    link: "https://github.com/LalCelik/Franka-RoboSwat",
+    heroImage: "/franka-roboswat.jpg",
+    summary:
+      "Turned a Franka arm into an autonomous baseball batter: a single RealSense camera detects an incoming ball, predicts its trajectory, and the arm swings in to intercept it by switching between MoveIt Servo and standard MoveIt planning.",
+    bullets: [
+      "Developed an RGB-D perception pipeline for 3D ball tracking using synchronized color and depth streams, AprilTag-based camera calibration, and TF2 coordinate transformations.",
+      "Implemented weighted least squares and projectile motion modeling to estimate ball position, velocity, and future trajectories, evaluating prediction accuracy using RMSE.",
+      "Implemented autonomous interception planning using MoveIt and MoveIt Servo, profiling motion planning and execution latency on a 7-DOF Franka arm."
+    ],
+    details: [
+      {
+        heading: "Team",
+        body: "Built as a four-person ME450 Embedded Systems final project with Danish Galebotswe, Jared Berry, and Hsuan-Hui Vankley Yi, splitting the stack into ball detection, trajectory prediction, calibration, and motion planning/interception."
+      },
+      {
+        heading: "Ball Detection",
+        body: "Detected the ball on every synchronized color/depth frame with classical OpenCV: a 0.3-1.5m depth gate removed the background, HSV thresholding segmented the ball's color, and the largest contour's convex hull was fit with an ellipse to get the ball's pixel center. The depth at that pixel (median of a 7x7 patch) combined with the camera ray from image_geometry gave the ball's 3D position in the camera frame, which tf2 then transformed into the robot's base frame using a transform recorded by an AprilTag-based calibration routine."
+      },
+      {
+        heading: "Trajectory Prediction",
+        body: "Fit the ball's position and velocity with a weighted least squares solve over a sliding window of recent detections, weighting each measurement by exponential recency decay (tau = 0.30s) and ridge-regularizing the normal equations for numerical stability. The fitted model was rolled out over an 0.8s horizon to find the first point where the predicted path crossed the robot's interception plane, which became the swing target."
+      },
+      {
+        heading: "Interception & Motion Planning",
+        body: "Used MoveIt Servo to hold the arm near a ready pose at low latency while waiting for a throw, then handed off to standard MoveIt motion planning once an interception point was found, clamping the target height to a safe range and blocking Servo output so the two controllers never fought over the arm. Time-optimal trajectory planning pushed the swing to the Franka's acceleration limits to close the gap between prediction and a flying ball."
+      },
+      {
+        heading: "Lessons Learned",
+        body: "The biggest challenge was latency between prediction and motion: synchronizing the depth and RGB frames first, then layering MoveIt Servo underneath MoveIt's planner, was what finally got the arm moving early enough to make contact. Future versions would add a second RealSense camera closer to the throwing path to reduce depth noise and open the door to tracking the thrower directly."
+      }
+    ],
+    media: {
+      videos: [
+        {
+          src: "/robotswat/real-world-demo.mp4",
+          caption: "Franka Ohtani intercepting a thrown ball in the real world."
+        },
+        {
+          src: "/robotswat/sim-demo.mp4",
+          caption: "The same perception, prediction, and interception pipeline running in Rviz."
+        }
+      ]
+    }
+  },
+  {
+    slug: "self-balancing-robot",
+    title: "Self-Balancing Robot (CE346)",
+    subtitle: "Wildcat Wobble",
+    technologies: ["C", "micro:bit v2", "IMU", "PID Control"],
+    date: "Dec. 2026",
+    link: "https://github.com/LalCelik/Wildcat-Wobble",
+    summary:
+      "Built a two-wheeled self-balancing robot on a BBC micro:bit V2, fusing IMU and encoder data in a 100Hz closed-loop PD controller, with an OLED face that reacts to ambient light.",
+    bullets: [
+      "Built a two-wheeled self-balancing robot with embedded C firmware, integrating IMU measurements, quadrature encoders, and PWM-based motor actuation.",
+      "Implemented and tuned a 100 Hz closed-loop PD controller for upright stabilization, integrating I2C sensor communication and complementary filtering of accelerometer and gyroscope measurements for tilt estimation."
+    ],
+    details: [
+      {
+        heading: "Hardware",
+        body: "Drove two Pololu 50:1 DC gearmotors through a DRV8833 H-bridge from a BBC micro:bit V2 (nRF52833), reading tilt and angular velocity from an MPU-6050 IMU over I2C and wheel position/velocity from a pair of 12 CPR quadrature encoders. A BH1750 ambient light sensor and a Qwiic OLED (SSD1306) gave the robot a face that reacts to its surroundings."
+      },
+      {
+        heading: "Control Loop",
+        body: "Fused accelerometer and gyroscope readings with a complementary filter to estimate tilt angle, then ran a tuned closed-loop PD controller at 100Hz that converted tilt error into PWM motor commands to keep the robot upright. Button A reset the encoder position, velocity, and tilt estimates for a clean restart; Button B triggered a full system reset."
+      },
+      {
+        heading: "Facial Expressions",
+        body: "Mapped ambient light readings from the BH1750 to three OLED facial expressions, wide-open eyes in normal or dark conditions, partially closed in bright light, and squeezed shut in very bright light, giving the balancing robot a simple way to react to its environment while it balanced."
+      }
+    ],
+    heroVideo: "/balancing-robot/new-demo.mp4",
+    media: {
+      videos: [
+        {
+          src: "/balancing-robot/demo.mp4",
+          size: "small"
+        }
+      ],
+      coverVideo: "/balancing-robot/new-demo.mp4"
+    }
+  },
+  {
+    slug: "rigid-body-dynamics-simulation",
+    title: "Rigid-Body Dynamics Simulation",
+    subtitle: "Jack in a Cup",
+    technologies: ["Python", "SymPy", "NumPy", "Numerical Methods"],
+    date: "Dec. 2026",
+    link: "https://github.com/LalCelik/Dynamics-Simulation",
+    summary:
+      "Simulated a square jack bouncing inside a shaken cup: derived the full equations of motion symbolically with SymPy, handled wall impacts with conservation of momentum, and animated the result.",
+    bullets: [
+      "Derived equations of motion for a 6-DOF planar rigid-body system using Euler\u2013Lagrange equations, rigid-body transformations, and collision constraints.",
+      "Implemented elastic impact dynamics, PD control, and fourth-order Runge\u2013Kutta integration to simulate interactions between moving rigid bodies."
+    ],
+    details: [
+      {
+        heading: "System & Dynamics",
+        body: "Modeled a cup (four walls, 3 degrees of freedom: x, y, theta) and a jack (a square, also 3 DOF) using homogeneous transformations and body velocities. Deriving the kinetic and potential energy of both bodies gave the Lagrangian, and the Euler-Lagrange equations were solved symbolically in SymPy to produce the equations of motion for the full 6-DOF system."
+      },
+      {
+        heading: "Control",
+        body: "Drove the cup along a sine-wave path in x and y with a PD controller that also kept it upright, so the jack inside had to react to a continuously shaking container rather than a static one."
+      },
+      {
+        heading: "Impact Handling",
+        body: "Tracked all four corners of the jack against the cup's walls as 16 collision constraints. When a constraint was violated, the colliding corner's velocity was updated using conservation of momentum and the Hamiltonian to produce a physically consistent elastic impact instead of letting the jack pass through the wall."
+      },
+      {
+        heading: "Simulation",
+        body: "Integrated the full system with fourth-order Runge-Kutta, checking for impacts at each step, and rendered the result as a Plotly animation of the jack bouncing inside the shaking cup."
+      }
+    ],
+    heroVideo: "/jack_in_cup/jack_in_cup.mp4",
+    heroVideoFit: "contain",
+    media: {
+      coverVideo: "/jack_in_cup/jack_in_cup.mp4"
+    }
+  },
+  {
+    slug: "vision-guided-pen-retrieval-arm",
+    title: "Vision-Guided Pen Retrieval Arm",
+    technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "Interbotix PX100"],
+    date: "Sep. 2026",
+    link: "https://github.com/LalCelik/PenChallenge",
+    heroImage: "/robot1.png",
+    summary:
+      "Built a perception-to-action pipeline that uses an Intel RealSense camera and hand-eye calibration to let a 4-DOF Interbotix arm locate and grasp a pen on its own.",
+    bullets: [
+      "Built a perception pipeline using an Intel RealSense depth camera to detect and localize an object in 3D via color segmentation and depth deprojection.",
+      "Implemented hand-eye calibration to map camera coordinates into the robot's frame, enabling a 4-DOF Interbotix arm to autonomously locate and grasp the object."
+    ],
+    details: [
+      {
+        heading: "Perception",
+        body: "Aligned the RealSense depth and color streams (640x480) with pyrealsense2, then used OpenCV color segmentation and contour/ellipse fitting to find the pen in the RGB frame. The pen's pixel location was deprojected using the aligned depth frame to recover its 3D position in the camera's coordinate frame."
+      },
+      {
+        heading: "Hand-Eye Calibration",
+        body: "Solved for the rigid transform between the camera and the Interbotix PX100's base frame by moving the arm's end-effector to four known poses and recording the corresponding camera-observed coordinates. Mean-centered both point sets and fit a rotation matrix with SciPy's Rotation.align_vectors (an SVD-based least-squares fit), then recovered the translation from the centroids."
+      },
+      {
+        heading: "Grasping",
+        body: "Applied the calibrated rotation and translation to a newly detected pen location to convert it into the robot's frame, commanded the 4-DOF arm to that pose, and closed the gripper to grasp it, closing the loop from raw camera pixels to a physical pick."
+      }
+    ],
+    media: {
+      videos: [
+        {
+          src: "/pen-arm-demo.mp4",
+          caption: "The calibrated pipeline running end to end: the arm locates the pen with the camera and hand-eye calibration, then moves in and grasps it."
+        }
+      ]
+    }
+  },
   {
     slug: "handwritten-math-expression-recognition",
     title: "Handwritten Mathematical Expression Recognition",
@@ -112,40 +277,6 @@ export const projects: Project[] = [
     paper: {
       href: "/HMER_Research_Project.pdf",
       label: "Read the full paper (PDF)"
-    }
-  },
-  {
-    slug: "vision-guided-pen-retrieval-arm",
-    title: "Vision-Guided Pen Retrieval Arm",
-    technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "Interbotix PX100"],
-    date: "Sep. 2026",
-    link: "https://github.com/LalCelik/PenChallenge",
-    heroImage: "/robot1.png",
-    summary:
-      "Built a perception-to-action pipeline that uses an Intel RealSense camera and hand-eye calibration to let a 4-DOF Interbotix arm locate and grasp a pen on its own.",
-    bullets: [
-      "Built a perception pipeline using an Intel RealSense depth camera to detect and localize an object in 3D via color segmentation and depth deprojection.",
-      "Implemented hand-eye calibration to map camera coordinates into the robot's frame, enabling a 4-DOF Interbotix arm to autonomously locate and grasp the object."
-    ],
-    details: [
-      {
-        heading: "Perception",
-        body: "Aligned the RealSense depth and color streams (640x480) with pyrealsense2, then used OpenCV color segmentation and contour/ellipse fitting to find the pen in the RGB frame. The pen's pixel location was deprojected using the aligned depth frame to recover its 3D position in the camera's coordinate frame."
-      },
-      {
-        heading: "Hand-Eye Calibration",
-        body: "Solved for the rigid transform between the camera and the Interbotix PX100's base frame by moving the arm's end-effector to four known poses and recording the corresponding camera-observed coordinates. Mean-centered both point sets and fit a rotation matrix with SciPy's Rotation.align_vectors (an SVD-based least-squares fit), then recovered the translation from the centroids."
-      },
-      {
-        heading: "Grasping",
-        body: "Applied the calibrated rotation and translation to a newly detected pen location to convert it into the robot's frame, commanded the 4-DOF arm to that pose, and closed the gripper to grasp it, closing the loop from raw camera pixels to a physical pick."
-      }
-    ],
-    media: {
-      video: {
-        src: "/pen-arm-demo.mp4",
-        caption: "The calibrated pipeline running end to end: the arm locates the pen with the camera and hand-eye calibration, then moves in and grasps it."
-      }
     }
   },
   {
