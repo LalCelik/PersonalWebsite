@@ -982,10 +982,17 @@
 .project-tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin-top: 0.4rem;
     align-items: center;
     padding: 0 1.25rem 1.25rem 1.25rem;
+}
+
+.project-tech .skill-tile {
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: var(--skill-tile-bg);
+    border: 1px solid var(--skill-tile-border);
 }
 
 /* Project Detail Page */

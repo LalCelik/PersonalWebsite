@@ -15,8 +15,7 @@ html {
   --palette-cream: #f7f3f3;
   --palette-taupe: #d5c5c3;
 
-  --bg-page: radial-gradient(55% 40% at 55% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(140deg, #ece8fb 0%, #eff1fb 22%, #fdf1f0 48%, #faeee0 68%, #dce9fb 100%);
+  --bg-page: #dce9fb url('/background/bg-light2.png') no-repeat fixed center / cover;
   --bg-page-alt: var(--bg-page);
   --bg-card: #ffffff;
   --border-color: var(--palette-taupe);
