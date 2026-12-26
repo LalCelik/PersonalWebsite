@@ -66,7 +66,7 @@ export const projects: Project[] = [
     technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "MoveIt"],
     date: "Dec. 2026",
     link: "https://github.com/LalCelik/Franka-RoboSwat",
-    heroImage: "/franka-roboswat.jpg",
+    heroImage: "/franka-roboswat/franka-roboswat.jpg",
     summary:
       "Turned a Franka arm into an autonomous baseball batter: a single RealSense camera detects an incoming ball, predicts its trajectory, and the arm swings in to intercept it by switching between MoveIt Servo and standard MoveIt planning.",
     bullets: [
@@ -99,11 +99,11 @@ export const projects: Project[] = [
     media: {
       videos: [
         {
-          src: "/robotswat/real-world-demo.mp4",
+          src: "/franka-roboswat/real-world-demo.mp4",
           caption: "Franka Ohtani intercepting a thrown ball in the real world."
         },
         {
-          src: "/robotswat/sim-demo.mp4",
+          src: "/franka-roboswat/sim-demo.mp4",
           caption: "The same perception, prediction, and interception pipeline running in Rviz."
         }
       ]
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     technologies: ["Python", "ROS2", "OpenCV", "Intel RealSense", "Interbotix PX100"],
     date: "Sep. 2026",
     link: "https://github.com/LalCelik/PenChallenge",
-    heroImage: "/robot1.png",
+    heroImage: "/pen-retrieval-arm/robot1.png",
     summary:
       "Built a perception-to-action pipeline that uses an Intel RealSense camera and hand-eye calibration to let a 4-DOF Interbotix arm locate and grasp a pen on its own.",
     bullets: [
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     media: {
       videos: [
         {
-          src: "/pen-arm-demo.mp4",
+          src: "/pen-retrieval-arm/pen-arm-demo.mp4",
           caption: "The calibrated pipeline running end to end: the arm locates the pen with the camera and hand-eye calibration, then moves in and grasps it."
         }
       ]
@@ -276,7 +276,7 @@ export const projects: Project[] = [
       ]
     },
     paper: {
-      href: "/HMER_Research_Project.pdf",
+      href: "/handwritten-math/HMER_Research_Project.pdf",
       label: "Read the full paper (PDF)"
     }
   },
@@ -359,7 +359,7 @@ export const projects: Project[] = [
         body: "Synthesized the design onto the FPGA of a TUL PYNQ-Z2 board and ran the assembly programs on real hardware, confirming the processor executed RISC-V instructions accurately outside of simulation."
       }
     ],
-    heroImage: "/fpga.png"
+    heroImage: "/processor-design/fpga.png"
   },
   {
     slug: "social-hosting-app",

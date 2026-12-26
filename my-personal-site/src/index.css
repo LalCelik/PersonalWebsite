@@ -15,8 +15,9 @@ html {
   --palette-cream: #f7f3f3;
   --palette-taupe: #d5c5c3;
 
-  --bg-page: #c3bfe0 url('/background/bg-light.jpg') no-repeat top center / 100% auto;
-  --bg-page-alt: #c3bfe0 url('/background/bg-light.jpg') no-repeat top center / 100% auto;
+  --bg-page: radial-gradient(55% 40% at 55% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(140deg, #ece8fb 0%, #eff1fb 22%, #fdf1f0 48%, #faeee0 68%, #dce9fb 100%);
+  --bg-page-alt: var(--bg-page);
   --bg-card: #ffffff;
   --border-color: var(--palette-taupe);
   --border-medium: var(--palette-blue-light);
@@ -49,8 +50,8 @@ html {
 }
 
 :root[data-theme="dark"] {
-  --bg-page: #15192e url('/background/bg-dark.jpg') no-repeat top center / 100% auto;
-  --bg-page-alt: #15192e url('/background/bg-dark.jpg') no-repeat top center / 100% auto;
+  --bg-page: linear-gradient(115deg, #2b1d37 0%, #26213f 30%, #232648 65%, #222a47 100%);
+  --bg-page-alt: var(--bg-page);
   --bg-card: #2a2a2c;
   --border-color: #1c2622;
   --border-medium: #37666c;

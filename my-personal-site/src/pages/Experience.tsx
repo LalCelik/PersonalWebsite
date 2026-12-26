@@ -9,7 +9,8 @@ const experiences = [
     date: "Jul. 2025 – Dec. 2025",
     bullets: [
       "Developed multilingual document translation supporting 3 languages within a production ML workflow, expanding platform accessibility for global users.",
-      "Designed and executed production-scale load tests for semantic search embeddings, evaluating model performance and throughput under high-traffic conditions."
+      "Designed and executed production-scale load tests for semantic search embeddings, evaluating model performance and throughput under high-traffic conditions.",
+      "Built and maintained data preprocessing pipelines for NLP and embedding model training and evaluation, streamlining ingestion of multilingual document data into the production workflow."
     ],
     logo: "/companies/mastercontrol.png",
     technologies: ["Python", "PyTorch", "FastAPI", "Docker", "AWS"]
@@ -56,22 +57,24 @@ export default function Experience() {
             <div key={index} className="experience-item">
               {index > 0 && <div className="experience-connector" />}
               <div className="experience-card">
-                <div className="experience-header">
-                  <img src={exp.logo} alt={exp.company} className="experience-logo" />
-                  <div className="experience-header-content">
-                    <div className="experience-title-row">
-                      <h3 className="experience-company">{exp.company}</h3>
-                      <span className="experience-date">{exp.date}</span>
+                <div className="experience-card-main">
+                  <div className="experience-header">
+                    <img src={exp.logo} alt={exp.company} className="experience-logo" />
+                    <div className="experience-header-content">
+                      <div className="experience-title-row">
+                        <h3 className="experience-company">{exp.company}</h3>
+                        <span className="experience-date">{exp.date}</span>
+                      </div>
+                      <p className="experience-role">{exp.role}</p>
+                      <p className="experience-location">{exp.location}</p>
                     </div>
-                    <p className="experience-role">{exp.role}</p>
-                    <p className="experience-location">{exp.location}</p>
                   </div>
+                  <ul className="experience-bullets">
+                    {exp.bullets.map((bullet, bulletIndex) => (
+                      <li key={bulletIndex}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="experience-bullets">
-                  {exp.bullets.map((bullet, bulletIndex) => (
-                    <li key={bulletIndex}>{bullet}</li>
-                  ))}
-                </ul>
                 <div className="experience-tech">
                   {exp.technologies.map((tech) => {
                     const hasLogo = technologiesWithLogos.has(tech);
