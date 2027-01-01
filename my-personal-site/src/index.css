@@ -51,35 +51,35 @@ html {
 :root[data-theme="dark"] {
   --bg-page: linear-gradient(115deg, #2b1d37 0%, #26213f 30%, #232648 65%, #222a47 100%);
   --bg-page-alt: var(--bg-page);
-  --bg-card: #2a2a2c;
-  --border-color: #1c2622;
-  --border-medium: #37666c;
-  --border-strong: #37666c;
-  --text-primary: #f1f3f5;
-  --text-secondary: #cbd2d9;
-  --text-muted: #9aa4b2;
+  --bg-card: #3c3558;
+  --border-color: #4a4169;
+  --border-medium: #5b4f8a;
+  --border-strong: #5b4f8a;
+  --text-primary: #ece7f5;
+  --text-secondary: #c4bdd8;
+  --text-muted: #9992ab;
 
   --skill-tile-bg: #28243a;
   --skill-tile-border: #423c5c;
   --skill-icon-bg: #322c48;
 
-  --navbar-bg: rgba(13, 18, 16, 0.58);
-  --navbar-border: rgba(55, 102, 108, 0.5);
-  --accent-shadow: 55, 102, 108;
+  --navbar-bg: rgba(26, 20, 38, 0.6);
+  --navbar-border: rgba(91, 79, 138, 0.45);
+  --accent-shadow: 91, 79, 138;
   --border-strong-foreground: #f7f3f3;
   --circuit-line-color: #8577c2;
-  --hero-line-color: #e8ebef;
+  --hero-line-color: #d6d0e4;
 
   --background: var(--bg-page);
   --foreground: var(--text-primary);
   --card: var(--bg-card);
   --border: var(--border-color);
-  --primary: #e5e7eb;
-  --primary-foreground: #111827;
-  --accent: #2c544b;
+  --primary: #ece7f5;
+  --primary-foreground: #221c36;
+  --accent: #3a3156;
   --muted-foreground: var(--text-muted);
-  --input-background: #2c544b;
-  --ring: #37666c;
+  --input-background: #3a3156;
+  --ring: #5b4f8a;
 }
 
 body {

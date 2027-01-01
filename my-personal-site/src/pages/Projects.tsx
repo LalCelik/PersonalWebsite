@@ -22,24 +22,42 @@ function ProjectCard({ project, onNavigate }: { project: Project; onNavigate: (s
         }
       }}
     >
-      {project.media?.coverVideo || (project.media?.videos && project.media.videos.length > 0) ? (
-        <video
-          className="project-image"
-          src={project.media.coverVideo ?? project.media.videos![0].src}
-          poster={project.heroImage}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-      ) : (
-        <img
-          src={project.heroImage ?? "/project-placeholder.svg"}
-          alt=""
-          className="project-image"
-        />
-      )}
+      <div className="project-card-media">
+        {project.media?.coverVideo || (project.media?.videos && project.media.videos.length > 0) ? (
+          <video
+            className="project-image"
+            src={project.media.coverVideo ?? project.media.videos![0].src}
+            poster={project.heroImage}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <img
+            src={project.heroImage ?? "/project-placeholder.svg"}
+            alt=""
+            className="project-image"
+          />
+        )}
+        {project.media?.coverPip && (
+          <div className="project-card-pip">
+            <video
+              className="project-card-pip-video"
+              src={project.media.coverPip.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+            {project.media.coverPip.label && (
+              <span className="project-card-pip-label">{project.media.coverPip.label}</span>
+            )}
+          </div>
+        )}
+      </div>
       <div className="project-header">
         <div className="project-title-row">
           <h3 className="project-title">{project.title}</h3>
@@ -133,6 +151,7 @@ export default function Projects() {
             ))}
           </div>
 
+          {/*
           <div className="projects-divider">
             <span>Other</span>
           </div>
@@ -142,6 +161,7 @@ export default function Projects() {
               <ProjectCard key={project.slug} project={project} onNavigate={goToProject} />
             ))}
           </div>
+          */}
         </div>
       </section>
     </div>

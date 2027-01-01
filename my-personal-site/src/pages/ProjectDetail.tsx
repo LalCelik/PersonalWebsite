@@ -49,6 +49,14 @@ export default function ProjectDetail() {
               preload="metadata"
             />
           </div>
+        ) : project.heroImageFit === "contain" ? (
+          <div className="project-detail-image project-detail-image-contain">
+            <img
+              src={project.heroImage ?? "/project-placeholder.svg"}
+              alt=""
+              className="project-detail-hero-image-contain"
+            />
+          </div>
         ) : (
           <img src={project.heroImage ?? "/project-placeholder.svg"} alt="" className="project-detail-image" />
         )}

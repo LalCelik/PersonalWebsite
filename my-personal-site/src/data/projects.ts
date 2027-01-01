@@ -20,6 +20,11 @@ export type ProjectVideo = {
   size?: "small";
 };
 
+export type ProjectPip = {
+  src: string;
+  label?: string;
+};
+
 export type ProjectPaper = {
   href: string;
   label: string;
@@ -36,6 +41,7 @@ export type Project = {
   bullets: string[];
   details?: ProjectDetailSection[];
   heroImage?: string;
+  heroImageFit?: "contain";
   heroVideo?: string;
   heroVideoFit?: "contain";
   media?: {
@@ -43,6 +49,7 @@ export type Project = {
     audio?: ProjectAudio[];
     videos?: ProjectVideo[];
     coverVideo?: string;
+    coverPip?: ProjectPip;
   };
   paper?: ProjectPaper;
 };
@@ -106,7 +113,11 @@ export const projects: Project[] = [
           src: "/franka-roboswat/sim-demo.mp4",
           caption: "The same perception, prediction, and interception pipeline running in Rviz."
         }
-      ]
+      ],
+      coverPip: {
+        src: "/franka-roboswat/sim-demo.mp4",
+        label: "RViz"
+      }
     }
   },
   {
@@ -219,6 +230,36 @@ export const projects: Project[] = [
         }
       ]
     }
+  },
+  {
+    slug: "rrt-path-planner",
+    title: "RRT Path Planner",
+    subtitle: "Hackathon Project",
+    technologies: ["Python", "Matplotlib"],
+    date: "Dec. 2026",
+    link: "https://github.com/LalCelik/RRTHackathon",
+    heroImage: "/rrt-path-planner/rrt.gif",
+    heroImageFit: "contain",
+    summary:
+      "A from-scratch 2D motion planner that grows a Rapidly-Exploring Random Tree (RRT) around random circular obstacles, using RRT*'s parent-selection step to connect a random start to a random goal with a short, collision-free path.",
+    bullets: [
+      "Implemented an RRT-based motion planner in Python from scratch, sampling random points and growing the tree with fixed-size steps while rejecting any step that collides with randomly generated circular obstacles.",
+      "Added RRT*'s parent-selection step so each new vertex connects to the nearby vertex giving the shortest collision-free route from the start, then traced the final path back through parents once the goal was reached."
+    ],
+    details: [
+      {
+        heading: "Environment & Tree Growth",
+        body: "Generated a 100x100 world with a random start, random goal, and up to 100 random circular obstacles (radius 0-10), skipping any circle that would cover the start or goal. Each iteration sampled a random point, found the nearest existing tree vertex, and took a fixed-size step toward it, checking collisions by projecting each obstacle's center onto the new segment and rejecting the step if that closest point fell within the obstacle's radius."
+      },
+      {
+        heading: "Parent Selection (RRT*)",
+        body: "Rather than always attaching a new vertex to its nearest neighbor, searched nearby vertices within a fixed radius and connected to whichever one gave the shortest collision-free path back to the start, improving path quality over plain RRT without the full rewiring step of true RRT*."
+      },
+      {
+        heading: "Reaching the Goal",
+        body: "Once any vertex came within one step of the goal, connected the goal to the cheapest such vertex and traced the path back through parent pointers, plotting the final tree and path with Matplotlib."
+      }
+    ]
   },
   {
     slug: "handwritten-math-expression-recognition",
@@ -412,6 +453,8 @@ export const projects: Project[] = [
     title: "Battleship",
     technologies: ["Java", "IntelliJ"],
     date: "Jun. 2023",
+    link: "https://github.com/LalCelik/OOD-Battleship",
+    heroImage: "/battleship/header.png",
     summary:
       "A Java-based Battleship game with heuristic and rule-based AI opponents, supporting multiplayer gameplay over JSON-based server communication.",
     bullets: [
